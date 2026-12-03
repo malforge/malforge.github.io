@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes - Sprocket Mod API - MDK2 Documentation</title>
+    <link rel="stylesheet" href="docs-styles.css?v=0547896f3fc5">
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #ff6b6b; color: white; padding: 1em; text-align: center; z-index: 10000; font-family: Arial, sans-serif;">
+            <strong>JavaScript Required:</strong> This documentation site requires JavaScript to function. Please enable JavaScript in your browser to view the navigation.
+        </div>
+    </noscript>
+    <header class="top-header">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav">
+            <a href="index.html" class="header-btn" title="Home">
+                <span>🏠</span>
+            </a>
+            <a href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="Space Engineers Wiki">
+                <img src="wiki.png" alt="Wiki" class="header-icon">
+            </a>
+            <a href="https://github.com/malforge/mdk2" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="MDK2 - Malware's Development Kit">
+                <img src="mdk2.png" alt="MDK2" class="header-icon">
+            </a>
+            <a href="../pbapi/index.html" class="header-btn header-btn-api" title="Programmable Block API">
+                <span class="api-label"><strong>PB</strong><br><small>api</small></span>
+            </a>
+            <a href="../modapi/index.html" class="header-btn header-btn-api header-btn-compact" title="Mod API">
+                <span class="api-label"><strong>MOD</strong><br><small>api</small></span>
+            </a>
+        </nav>
+    </header>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">MDK2 Documentation</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <button id="sidebar-scroll-top" class="sidebar-scroll-top" aria-label="Scroll to top">↑ Back to top</button>
+<p><a href="index.html">Home</a></p>
+<ul>
+<li><a href="Your-First-Block.html">Your first block</a></li>
+<li><a href="Recipes.html">Recipes</a></li>
+<li><a href="It-Doesnt-Show-Up.html">It doesn't show up</a></li>
+<li><a href="api/index.html">Reference</a></li>
+</ul>
+
+        </nav>
+        <div class="sidebar-resize-handle"></div>
+    </aside>
+    <main class="content">
+        <article class="docs-content">
+<h1 id="recipes">Recipes</h1>
+<p>All of these go inside your registration's <code>api =&gt; { ... }</code>, with <code>myBlock</code> being your block. Where Malware's Connector Exchange has the thing, the example is its real code; where it doesn't, the names are made up.</p>
+<pre><code class="language-csharp">var myBlock = api.Block(&quot;MyObjectBuilder_ShipConnector&quot;);   // every connector; add SubtypeIds for fewer
+</code></pre>
+<h2 id="a-setting-players-can-see">A setting players can see</h2>
+<pre><code class="language-csharp">myBlock.Text(&quot;setup_group&quot;, block =&gt; SetupGroupOf(block))   // no setter: read-only
+    .Named(&quot;setup group&quot;, &quot;The setup group whose offers and requests this connector uses.&quot;);
+</code></pre>
+<h2 id="and-change">...and change</h2>
+<pre><code class="language-csharp">myBlock.Real(&quot;speed&quot;, block =&gt; SpeedOf(block), (block, speed) =&gt; SetSpeed(block, speed))
+    .Named(&quot;speed&quot;, &quot;How fast it moves.&quot;)
+    .Unit(&quot;m/s&quot;)
+    .Range(0.5, 10);   // or per block: .Range(block =&gt; LowestOf(block), block =&gt; HighestOf(block))
+
+// The same goes for Integer, Text, Color (a VRageMath.Color) and Duration (a TimeSpan).
+</code></pre>
+<h2 id="a-percentage">A percentage</h2>
+<pre><code class="language-csharp">myBlock.Real(&quot;power_level&quot;, block =&gt; PowerLevelOf(block), (block, level) =&gt; SetPowerLevel(block, level))
+    .Named(&quot;power level&quot;, &quot;How much of its full power it uses.&quot;)
+    .Percent();   // players see 0 to 100 %, your code gets 0 to 1
+</code></pre>
+<h2 id="on-or-off">On or off</h2>
+<pre><code class="language-csharp">myBlock.Flag(&quot;is_exchanging&quot;, block =&gt; IsExchanging(block))
+    .Named(&quot;exchanging&quot;, &quot;Whether items or gas are moving across this connector right now.&quot;)
+    .Reading(&quot;is exchanging&quot;, &quot;is not exchanging&quot;);   // required: how it reads in a sentence, both ways
+
+// Give it a setter, (block, on) =&gt; ..., and programs can switch it too.
+</code></pre>
+<h2 id="one-of-a-few-modes">One of a few modes</h2>
+<pre><code class="language-csharp">enum Mode { Normal, Fast, Quiet }
+
+// The words come from the enum: normal, fast, quiet. They're saved in programs,
+// so don't rename the enum's members after release.
+// Give every word a name, which is what players read, or the registration is refused.
+var modes = api.DefineType&lt;Mode&gt;()
+    .Naming(Mode.Normal, &quot;normal&quot;)
+    .Naming(Mode.Fast, &quot;fast&quot;)
+    .Naming(Mode.Quiet, &quot;quiet&quot;);
+
+myBlock.Choice(&quot;mode&quot;, modes, block =&gt; ModeOf(block), (block, mode) =&gt; SetMode(block, mode))
+    .Named(&quot;mode&quot;, &quot;How it works.&quot;);
+</code></pre>
+<h2 id="make-it-do-something">Make it do something</h2>
+<pre><code class="language-csharp">myBlock.Action(&quot;reset&quot;, block =&gt; Reset(block))
+    .Named(&quot;reset&quot;, &quot;Puts it back the way it started.&quot;);
+
+// With options, up to three. Each arrives in its own type: Integer is a long.
+myBlock.Action(&quot;set_count&quot;, Option.Integer(&quot;count&quot;), (block, count) =&gt; SetCount(block, (int)count))
+    .Named(&quot;set count to&quot;, &quot;Sets how many it handles at once.&quot;);
+
+// Options: Real, Integer, Flag, Text, Color, Duration, Choice(name, type).
+// They take .Unit, .Range and .Percent like values do.
+</code></pre>
+<h2 id="an-operation-that-runs-over-many-ticks">An operation that runs over many ticks</h2>
+<pre><code class="language-csharp">myBlock.Awaitable(&quot;push&quot;, block =&gt;
+    {
+        var press = StartPush(block);   // your own mod's code
+        var task = new SprocketTask();
+
+        // End it from your own event, so it finishes the moment the push does and costs nothing until then.
+        Action done = () =&gt; task.Complete();
+        press.Done += done;
+
+        // This runs once, however the task ends, so that's where you unhook.
+        task.Ended(() =&gt; press.Done -= done);
+
+        // Sprocket wants it stopped. stop.Cause says why: Stopped, SwitchedOff, BlockGone, Unloaded, Aborted, Failed, OtherEnded, Unknown.
+        // Stop right away, then tell Sprocket with task.Cancel().
+        task.Cancelling += stop =&gt;
+        {
+            task.Cancel();
+            press.Stop();
+        };
+
+        return task;
+    })
+    .Named(&quot;push&quot;, &quot;Sends what this connector offers and the docked one requests, and finishes once everything that can go has gone.&quot;);
+</code></pre>
+<h2 id="and-it-can-go-wrong">...and it can go wrong</h2>
+<pre><code class="language-csharp">static readonly SprocketFailure NotDocked = new SprocketFailure(&quot;not_docked&quot;, &quot;The connector is not docked to another connector.&quot;);
+static readonly SprocketFailure StoppedElsewhere = new SprocketFailure(&quot;stopped_elsewhere&quot;, &quot;Another program stopped the exchange.&quot;);
+
+task.Fail(NotDocked);                                   // it went wrong; a program can catch it
+task.Conflicted(StoppedElsewhere);                      // something else took over; players get a warning
+task.Stuck(&quot;Nothing can move right now: the other side is full, or refuses what is left. Trying again.&quot;);   // not giving up yet; Stuck(null) once it moves again
+
+return SprocketTask.Failed(NotDocked);   // can't even start
+return SprocketTask.Completed;           // already done
+</code></pre>
+<h2 id="your-block-has-no-event">Your block has no event</h2>
+<pre><code class="language-csharp">// Sprocket looks for you instead, over and over while a program waits.
+// Slower, and it costs every time it looks. Use an event if you possibly can.
+myBlock.Awaitable(&quot;warm_up&quot;, block =&gt; StartWarmingUp(block))
+    .Named(&quot;warm up&quot;, &quot;Gets it ready to work. Done when it's warm.&quot;)
+    .PolledDone(block =&gt; IsWarm(block))
+    .PolledFailure(block =&gt; IsBroken(block), Broken)
+    .Cancelling((block, stop) =&gt; StopWarmingUp(block));
+
+// Inside a task of your own:
+return SprocketTask.Polled(() =&gt; IsWarm(block));
+</code></pre>
+<h2 id="start-automation-when-something-happens">Start automation when something happens</h2>
+<pre><code class="language-csharp">_docked = myBlock.DefineSignal(&quot;docked&quot;)
+    .Named(&quot;docks&quot;, &quot;The connector locks to another.&quot;);
+
+// Wherever it happens, on the server. Null in a world without Sprocket, hence the ?.
+_docked?.Raise(someBlock);
+</code></pre>
+<h2 id="tell-sprocket-when-a-value-changes">Tell Sprocket when a value changes</h2>
+<pre><code class="language-csharp">// Without Announced, Sprocket checks the value every so often.
+// With it, Sprocket only looks when you call Changed.
+var ready = myBlock.Flag(&quot;is_ready&quot;, block =&gt; IsReady(block))
+    .Named(&quot;ready&quot;, &quot;Whether it's ready to work.&quot;)
+    .Reading(&quot;is ready&quot;, &quot;is not ready&quot;)
+    .Announced();
+
+// Call this every single time it changes. Miss one, and programs miss it too.
+ready.Changed(someBlock);
+</code></pre>
+<h2 id="put-it-under-a-heading">Put it under a heading</h2>
+<pre><code class="language-csharp">myBlock.InGroup(&quot;Connector Exchange&quot;);    // a heading of your own
+myBlock.InGroup(SprocketGroup.Opening);   // or beside the game's own doors
+// Works on a single member too.
+</code></pre>
+<h2 id="your-own-translations">Your own translations</h2>
+<pre><code class="language-csharp">// Anything players read takes a MyStringId too, from your mod's own MyTexts.
+.Named(MyStringId.GetOrCompute(&quot;SprocketConnector.Sprocket.Push&quot;), MyStringId.GetOrCompute(&quot;SprocketConnector.Sprocket.PushTip&quot;))
+</code></pre>
+<h2 id="your-terminal-controls">Your terminal controls</h2>
+<pre><code class="language-csharp">// Sprocket already lists them as the game names them.
+// Whitelist one to put it in Sprocket's own list, under a better name. The id is the control's own.
+myBlock.Whitelist(&quot;ConnectorExchange_KeepClear&quot;)
+    .Named(&quot;keep clear&quot;, &quot;Whether whatever lands in this connector is moved on into its construct.&quot;)
+    .Reading(&quot;keeps clear&quot;, &quot;does not keep clear&quot;);
+</code></pre>
+<h2 id="one-subtype-is-a-bit-different">One subtype is a bit different</h2>
+<pre><code class="language-csharp">var lights = api.Block(&quot;MyObjectBuilder_InteriorLight&quot;);
+lights.Flag(&quot;glowing&quot;, block =&gt; IsGlowing(block), (block, on) =&gt; SetGlowing(block, on))
+    .Named(&quot;glowing&quot;, &quot;Whether it glows.&quot;)
+    .Reading(&quot;glows&quot;, &quot;is dark&quot;);
+
+// Only BigLight gets the different description.
+lights.Subtypes(&quot;BigLight&quot;).Override(&quot;glowing&quot;)
+    .Described(&quot;Whether it glows. The big one takes a second to warm up.&quot;);
+</code></pre>
+
+        </article>
+    </main>
+    <script src="docs.js?v=0547896f3fc5"></script>
+</body>
+</html>

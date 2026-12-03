@@ -19,7 +19,7 @@ namespace DocGen.Services.XmlDocs
 
         public override async Task WriteMarkdown(XmlDocWriteContext context, MarkdownWriter writer)
         {
-            await writer.WriteAsync(context.ShouldPreserveWhitespace ? TextValue : MarkdownInline.Normalize(TextValue));
+            await writer.WriteAsync(context.ShouldPreserveWhitespace ? TextValue : MarkdownInline.Collapse(TextValue));
         }
     }
 }

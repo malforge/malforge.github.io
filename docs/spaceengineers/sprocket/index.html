@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprocket Mod API - MDK2 Documentation</title>
+    <link rel="stylesheet" href="docs-styles.css?v=0547896f3fc5">
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #ff6b6b; color: white; padding: 1em; text-align: center; z-index: 10000; font-family: Arial, sans-serif;">
+            <strong>JavaScript Required:</strong> This documentation site requires JavaScript to function. Please enable JavaScript in your browser to view the navigation.
+        </div>
+    </noscript>
+    <header class="top-header">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav">
+            <a href="index.html" class="header-btn" title="Home">
+                <span>🏠</span>
+            </a>
+            <a href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="Space Engineers Wiki">
+                <img src="wiki.png" alt="Wiki" class="header-icon">
+            </a>
+            <a href="https://github.com/malforge/mdk2" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="MDK2 - Malware's Development Kit">
+                <img src="mdk2.png" alt="MDK2" class="header-icon">
+            </a>
+            <a href="../pbapi/index.html" class="header-btn header-btn-api" title="Programmable Block API">
+                <span class="api-label"><strong>PB</strong><br><small>api</small></span>
+            </a>
+            <a href="../modapi/index.html" class="header-btn header-btn-api header-btn-compact" title="Mod API">
+                <span class="api-label"><strong>MOD</strong><br><small>api</small></span>
+            </a>
+        </nav>
+    </header>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">MDK2 Documentation</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <button id="sidebar-scroll-top" class="sidebar-scroll-top" aria-label="Scroll to top">↑ Back to top</button>
+<p><a href="index.html">Home</a></p>
+<ul>
+<li><a href="Your-First-Block.html">Your first block</a></li>
+<li><a href="Recipes.html">Recipes</a></li>
+<li><a href="It-Doesnt-Show-Up.html">It doesn't show up</a></li>
+<li><a href="api/index.html">Reference</a></li>
+</ul>
+
+        </nav>
+        <div class="sidebar-resize-handle"></div>
+    </aside>
+    <main class="content">
+        <article class="docs-content">
+<h1 id="sprocket-mod-api">Sprocket Mod API</h1>
+<p>So you've got a mod with blocks in it, and you want Sprocket players to be able to automate them. Good! That's what this is for.</p>
+<p>You describe your blocks once, when the world loads. Sprocket does the rest: your settings show up in the editor right beside the game's own, programs can wait for your blocks to finish what they're doing, and your blocks can kick off automation on their own.</p>
+<p>And no, your mod doesn't need Sprocket. In a world without it, nothing happens. No dependency, no errors.</p>
+<p><strong>Heads-up:</strong> for now, the API is only in <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3807234771">Sprocket Automation (Bleeding Edge)</a>. The stable Sprocket Automation gets it in a later update, so test with Bleeding Edge until then.</p>
+<p><strong>Start here:</strong> <a href="Your-First-Block.html">Your first block</a>. It's one file. Copy it, change the names, and you're pretty much done.</p>
+<p>After that:</p>
+<ul>
+<li><a href="Recipes.html">Recipes</a> - &quot;I want players to be able to...&quot; and the code for it.</li>
+<li><a href="It-Doesnt-Show-Up.html">It doesn't show up</a> - for when your block isn't in the editor.</li>
+<li><a href="api/index.html">Reference</a> - every type and member, searchable.</li>
+</ul>
+
+        </article>
+    </main>
+    <script src="docs.js?v=0547896f3fc5"></script>
+</body>
+</html>

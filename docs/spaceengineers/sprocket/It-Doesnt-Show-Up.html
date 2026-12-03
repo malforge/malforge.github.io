@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>It Doesnt Show Up - Sprocket Mod API - MDK2 Documentation</title>
+    <link rel="stylesheet" href="docs-styles.css?v=0547896f3fc5">
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #ff6b6b; color: white; padding: 1em; text-align: center; z-index: 10000; font-family: Arial, sans-serif;">
+            <strong>JavaScript Required:</strong> This documentation site requires JavaScript to function. Please enable JavaScript in your browser to view the navigation.
+        </div>
+    </noscript>
+    <header class="top-header">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav">
+            <a href="index.html" class="header-btn" title="Home">
+                <span>🏠</span>
+            </a>
+            <a href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="Space Engineers Wiki">
+                <img src="wiki.png" alt="Wiki" class="header-icon">
+            </a>
+            <a href="https://github.com/malforge/mdk2" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="MDK2 - Malware's Development Kit">
+                <img src="mdk2.png" alt="MDK2" class="header-icon">
+            </a>
+            <a href="../pbapi/index.html" class="header-btn header-btn-api" title="Programmable Block API">
+                <span class="api-label"><strong>PB</strong><br><small>api</small></span>
+            </a>
+            <a href="../modapi/index.html" class="header-btn header-btn-api header-btn-compact" title="Mod API">
+                <span class="api-label"><strong>MOD</strong><br><small>api</small></span>
+            </a>
+        </nav>
+    </header>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">MDK2 Documentation</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <button id="sidebar-scroll-top" class="sidebar-scroll-top" aria-label="Scroll to top">↑ Back to top</button>
+<p><a href="index.html">Home</a></p>
+<ul>
+<li><a href="Your-First-Block.html">Your first block</a></li>
+<li><a href="Recipes.html">Recipes</a></li>
+<li><a href="It-Doesnt-Show-Up.html">It doesn't show up</a></li>
+<li><a href="api/index.html">Reference</a></li>
+</ul>
+
+        </nav>
+        <div class="sidebar-resize-handle"></div>
+    </aside>
+    <main class="content">
+        <article class="docs-content">
+<h1 id="it-doesnt-show-up">It doesn't show up</h1>
+<p>Your block's in the world, Sprocket's in the world, and your members just... aren't there. Here's what it usually is.</p>
+<p><strong>First, check the log.</strong> Open the game's log (<code>SpaceEngineers_*.log</code>) and search for <code>[Sprocket]</code>. Whatever Sprocket didn't like about your registration is in there, and it says why.</p>
+<h2 id="the-usual-suspects">The usual suspects</h2>
+<ul>
+<li><strong>It's the stable Sprocket.</strong> For now, the API is only in <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3807234771">Sprocket Automation (Bleeding Edge)</a>. The stable release doesn't know about it yet, so your members won't show there.</li>
+<li><strong>The block type or subtype is wrong.</strong> It's the <code>TypeId</code> and <code>SubtypeId</code> from your block's definition. <code>MyObjectBuilder_Door</code> and <code>Door</code> both work. With subtypes, the type has to be the block's own, not one it's built on, and the subtype has to match exactly.</li>
+<li><strong>You only registered on the server.</strong> For multiplayer, you register for both server and client. A player's editor reads the registration on their own machine, so if you only register on the server, nobody in multiplayer will see your members.</li>
+<li><strong>A flag has no <code>Reading</code>.</strong> Your whole registration is refused, and the log says which flag. Other mods aren't affected.</li>
+<li><strong>A word of a type has no name.</strong> Every word of a <code>DefineType</code> needs a <code>Naming</code>. Same thing: refused, and the log says which word.</li>
+<li><strong>An id breaks the rules.</strong> Lowercase words with underscores, like <code>power_level</code>. A bad member id gets your registration refused, and the log says which. A bad namespace (it needs a dot: <code>yourname.your_mod</code>) throws right there in your <code>LoadData</code>, so you'll know.</li>
+<li><strong>Somebody else has your namespace.</strong> Two mods can't share one. The second one is refused.</li>
+<li><strong>A whitelisted id doesn't exist on the block.</strong> The log says so, and the rest still works.</li>
+<li><strong>It's a choice of a type nobody defined.</strong> A member using a type that's never registered isn't offered at all.</li>
+</ul>
+<h2 id="it-shows-up-but">It shows up, but...</h2>
+<ul>
+<li><strong>...the value never changes.</strong> If you said <code>Announced()</code>, you have to call <code>Changed</code> every time. Every single time.</li>
+<li><strong>...the program waits forever.</strong> Your task never ended. Check that your event fires, and that you <code>Complete()</code> it for <em>every</em> way it can get there.</li>
+<li><strong>...it takes ages to stop.</strong> Your <code>Cancelling</code> handler has to stop right away and call <code>task.Cancel()</code>. If it's still not stopped a second later, it's logged.</li>
+<li><strong>...a signal never starts anything.</strong> Raise it on the server, on the block it happened to.</li>
+</ul>
+
+        </article>
+    </main>
+    <script src="docs.js?v=0547896f3fc5"></script>
+</body>
+</html>

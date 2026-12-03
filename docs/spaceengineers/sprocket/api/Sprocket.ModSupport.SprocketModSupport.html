@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprocket.ModSupport.SprocketModSupport - API Reference</title>
+    <link rel="stylesheet" href="styles.css?v=21d60a28e8d9">
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #ff6b6b; color: white; padding: 1em; text-align: center; z-index: 10000; font-family: Arial, sans-serif;">
+            <strong>JavaScript Required:</strong> This documentation site requires JavaScript to function. Please enable JavaScript in your browser to view the navigation and search features.
+        </div>
+    </noscript>
+    <header class="top-header">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav">
+            <a href="index.html" class="header-btn" title="Home">
+                <span>🏠</span>
+            </a>
+            <a href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="Space Engineers Wiki">
+                <img src="wiki.png" alt="Wiki" class="header-icon">
+            </a>
+            <a href="https://github.com/malforge/mdk2" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="MDK2 - Malware's Development Kit">
+                <img src="mdk2.png" alt="MDK2" class="header-icon">
+            </a>
+            
+        </nav>
+    </header>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search API..." autocomplete="off">
+                <button id="clear-search" style="display: none;">&times;</button>
+                <div class="search-hint">Prefix: T: for types, M: for members</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav" data-current-page="Sprocket.ModSupport.SprocketModSupport" data-cache-buster="21d60a28e8d9" data-api-type="">
+            <button id="sidebar-scroll-top" class="sidebar-scroll-top" aria-label="Scroll to top">↑ Back to top</button>
+            <div class="sidebar-loading">Loading navigation...</div>
+        </nav>
+        <div class="sidebar-footer"><span class="generation-timestamp" data-root-path="">Generated...</span></div>
+        <div class="sidebar-resize-handle"></div>
+    </aside>
+    <div id="search-results" style="display: none;"></div>
+    <main class="content">
+            <div class="page-header">
+                <div class="page-namespace">Sprocket.ModSupport</div>
+                <h1>SprocketModSupport</h1>
+            </div>
+<p><strong>Assembly:</strong> Sprocket.ModSupport.dll</p>
+<pre><code class="language-csharp">public abstract sealed class SprocketModSupport
+</code></pre>
+<p>Registers a mod with Sprocket, so that its blocks get values, actions and signals in Sprocket's editor.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-csharp">_sprocket = SprocketModSupport.Register(new SprocketMod  
+    {  
+        Namespace = &quot;malforge.hover_repulsors&quot;,  
+        Name = &quot;Hover Repulsors&quot;,  
+        Author = &quot;Malware&quot;,  
+    },  
+    api =&gt;  
+    {  
+        var controller = api.Block(&quot;FunctionalBlock&quot;, &quot;HoverControllerLarge&quot;).InGroup(&quot;Hover&quot;);  
+        controller.Real(&quot;ride_height&quot;, b =&gt; Height(b), (b, v) =&gt; SetHeight(b, v))  
+                  .Named(&quot;ride height&quot;, &quot;How high the vehicle rides above the ground.&quot;).Unit(&quot;m&quot;);  
+    });  
+  
+</code></pre>
+<h2 id="remarks">Remarks</h2>
+<p>A mod makes one registration, with <a href="Sprocket.ModSupport.SprocketModSupport@Register.html">Register(SprocketMod, Action<SprocketModBuilder>)</a>, as it loads. Everything in it lives in the namespace the mod gives in <a href="Sprocket.ModSupport.SprocketMod@Namespace.html">Namespace</a>.</p>
+<p>Every id the mod gives Sprocket, for a member, a signal, a type, a word or a failure, is lowercase words joined by single underscores and starting with a letter, such as <code>power_level</code>. Ids are stored in players' programs: never change one once the mod is released.</p>
+<h2 id="methods">Methods</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketModSupport@Register.html">static Register(SprocketMod, Action<SprocketModBuilder>)</a></td>
+<td>Registers mod with Sprocket, and runs build to describe the mod's blocks once Sprocket answers, whichever of the two loads first.</td>
+</tr>
+</tbody>
+</table>
+
+    </main>
+    <script src="api-index.js?v=21d60a28e8d9"></script>
+</body>
+</html>

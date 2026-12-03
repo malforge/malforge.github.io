@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprocket.ModSupport.SprocketTask - API Reference</title>
+    <link rel="stylesheet" href="styles.css?v=21d60a28e8d9">
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #ff6b6b; color: white; padding: 1em; text-align: center; z-index: 10000; font-family: Arial, sans-serif;">
+            <strong>JavaScript Required:</strong> This documentation site requires JavaScript to function. Please enable JavaScript in your browser to view the navigation and search features.
+        </div>
+    </noscript>
+    <header class="top-header">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav">
+            <a href="index.html" class="header-btn" title="Home">
+                <span>🏠</span>
+            </a>
+            <a href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="Space Engineers Wiki">
+                <img src="wiki.png" alt="Wiki" class="header-icon">
+            </a>
+            <a href="https://github.com/malforge/mdk2" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="MDK2 - Malware's Development Kit">
+                <img src="mdk2.png" alt="MDK2" class="header-icon">
+            </a>
+            
+        </nav>
+    </header>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search API..." autocomplete="off">
+                <button id="clear-search" style="display: none;">&times;</button>
+                <div class="search-hint">Prefix: T: for types, M: for members</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav" data-current-page="Sprocket.ModSupport.SprocketTask" data-cache-buster="21d60a28e8d9" data-api-type="">
+            <button id="sidebar-scroll-top" class="sidebar-scroll-top" aria-label="Scroll to top">↑ Back to top</button>
+            <div class="sidebar-loading">Loading navigation...</div>
+        </nav>
+        <div class="sidebar-footer"><span class="generation-timestamp" data-root-path="">Generated...</span></div>
+        <div class="sidebar-resize-handle"></div>
+    </aside>
+    <div id="search-results" style="display: none;"></div>
+    <main class="content">
+            <div class="page-header">
+                <div class="page-namespace">Sprocket.ModSupport</div>
+                <h1>SprocketTask</h1>
+            </div>
+<p><strong>Assembly:</strong> Sprocket.ModSupport.dll</p>
+<pre><code class="language-csharp">public sealed class SprocketTask
+</code></pre>
+<p>Represents one run of a mod's awaitable action on one block, which a program waits on until the mod ends it.</p>
+<h2 id="remarks">Remarks</h2>
+<p>Make one with <code>new SprocketTask()</code>, which runs until the mod ends it, or with <a href="Sprocket.ModSupport.SprocketTask@Delay.html">Delay(double)</a>, <a href="Sprocket.ModSupport.SprocketTask@Polled.html">Polled(Func<bool>)</a>, <a href="Sprocket.ModSupport.SprocketTask@Completed.html">Completed</a>, <a href="Sprocket.ModSupport.SprocketTask@Failed.html">Failed(SprocketFailure)</a>, <a href="Sprocket.ModSupport.SprocketTask@Then.html">Then(Func<SprocketTask>)</a>, <a href="Sprocket.ModSupport.SprocketTask@WhenAll.html">WhenAll(IEnumerable<SprocketTask>)</a> or <a href="Sprocket.ModSupport.SprocketTask@WhenAny.html">WhenAny(IEnumerable<SprocketTask>)</a>. Make and end it on the game's main thread.</p>
+<p>A task ends exactly once. The first of <a href="Sprocket.ModSupport.SprocketTask@Complete.html">Complete()</a>, <a href="Sprocket.ModSupport.SprocketTask@Fail.html">Fail(SprocketFailure)</a>, <a href="Sprocket.ModSupport.SprocketTask@Conflicted.html">Conflicted(SprocketFailure)</a> or <a href="Sprocket.ModSupport.SprocketTask@Cancel.html">Cancel()</a> decides how it ended, and later calls are ignored. Once Sprocket has stopped the task through <a href="Sprocket.ModSupport.SprocketTask@Cancelling.html">Cancelling</a>, it ends as cancelled whichever of them ends it.</p>
+<h2 id="events">Events</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Cancelling.html">Cancelling</a></td>
+<td>Occurs when Sprocket stops the task, with the reason it stopped it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="properties">Properties</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Completed.html">static Completed</a></td>
+<td>Gets a new task that has already completed.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Failure.html">Failure</a></td>
+<td>Gets the failure the task ended with, where it failed or conflicted.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@IsEnded.html">IsEnded</a></td>
+<td>Gets whether the task has ended, whichever way it ended.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Outcome.html">Outcome</a></td>
+<td>Gets how the task ended: <code>completed</code>, <code>failed</code>, <code>conflicted</code> or <code>cancelled</code>, or null while it runs.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="constructors">Constructors</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@.ctor.html">SprocketTask()</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="methods">Methods</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Delay.html">static Delay(double)</a></td>
+<td>Returns a task that completes once seconds of game time have passed.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Failed.html">static Failed(SprocketFailure)</a></td>
+<td>Returns a task that has already failed with failure.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Polled.html">static Polled(Func<bool>)</a></td>
+<td>Returns a task that completes once condition returns true, asked on Sprocket's own cadence while a program waits on it.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Polled.html">static Polled(Func<bool>, Func&lt;SprocketFailure?&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@WhenAll.html">static WhenAll(IEnumerable<SprocketTask>)</a></td>
+<td>Returns a task that completes once all of tasks have completed.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@WhenAny.html">static WhenAny(IEnumerable<SprocketTask>)</a></td>
+<td>Returns a task that ends as the first of tasks to end, whichever way that one ended.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Cancel.html">Cancel()</a></td>
+<td>Notifies Sprocket that the task has stopped, after Sprocket asked for it through <a href="Sprocket.ModSupport.SprocketTask@Cancelling.html">Cancelling</a>.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Complete.html">Complete()</a></td>
+<td>Notifies Sprocket that the task is done, so the program waiting on it moves on.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Conflicted.html">Conflicted(SprocketFailure)</a></td>
+<td>Notifies Sprocket that something outside the task took over, such as a player changing the block by hand, for the reason failure gives.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Ended.html">Ended(Action)</a></td>
+<td>Calls ending once the task has ended, whichever way it ended.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Fail.html">Fail(SprocketFailure)</a></td>
+<td>Notifies Sprocket that the task failed, for the reason failure gives.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Stuck.html">Stuck(SprocketText)</a></td>
+<td>Notifies Sprocket that the task is stuck, with message as the reason players see on the waiting step.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketTask@Then.html">Then(Func<SprocketTask>)</a></td>
+<td>Returns a task that runs this one, then the one next makes once this one has completed.</td>
+</tr>
+</tbody>
+</table>
+
+    </main>
+    <script src="api-index.js?v=21d60a28e8d9"></script>
+</body>
+</html>

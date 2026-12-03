@@ -1,0 +1,16 @@
+Sprocket.ModSupport.SprocketModSupport+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketMod+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketModBuilder+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketBlock+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketMember+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketSignal+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketTask+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketFailure+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketCancel+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketCancelCause+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketGroup+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketType+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketEnumType<T>+*, Sprocket.ModSupport
+Sprocket.ModSupport.Option+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketOption<T>+*, Sprocket.ModSupport
+Sprocket.ModSupport.SprocketText+*, Sprocket.ModSupport

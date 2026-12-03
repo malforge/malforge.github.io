@@ -35,6 +35,24 @@ namespace DocGen.Services
         /// </summary>
         public IReadOnlyList<ProhibitedType> ProhibitedTypes { get; private set; } = new List<ProhibitedType>();
 
+        readonly HashSet<Assembly> _extraAssemblies = new HashSet<Assembly>();
+
+        /// <summary>
+        ///     Whether these pages document DLLs given with <c>--assembly</c>: a library, not what a script may use, so nothing
+        ///     on them is marked prohibited.
+        /// </summary>
+        public bool DocumentsLibrary => _extraAssemblies.Count > 0;
+
+        /// <summary>
+        ///     Whether <paramref name="member" /> comes from a DLL given with <c>--assembly</c> and the whitelist leaves it out:
+        ///     that library's own workings, which its pages neither list nor mark as prohibited.
+        /// </summary>
+        public bool IsUnlisted(MemberInfo member)
+        {
+            var type = member as Type ?? member.DeclaringType;
+            return type != null && _extraAssemblies.Contains(type.Assembly) && !_whitelist.IsWhitelisted(member);
+        }
+
         static Assembly LoadAssembly(string dllFile)
         {
             try
@@ -66,9 +84,10 @@ namespace DocGen.Services
         /// </summary>
         /// <remarks>
         ///     A run limited by <paramref name="onlyPages" /> always generates and never records the dependency
-        ///     manifest, so the next full run is not skipped.
+        ///     manifest, so the next full run is not skipped. <paramref name="assemblies" /> are DLLs outside the game, loaded
+        ///     beside it with the XML docs next to them; a run with them always generates.
         /// </remarks>
-        public static async Task<bool> Update(string terminalsCacheFileName, string whitelistCacheFileName, string output, bool forceRegeneration = false, IReadOnlyCollection<string> onlyPages = null)
+        public static async Task<bool> Update(string terminalsCacheFileName, string whitelistCacheFileName, string output, bool forceRegeneration = false, IReadOnlyCollection<string> onlyPages = null, IReadOnlyCollection<string> assemblies = null)
         {
             var spaceEngineers = new SpaceEngineers();
             var gameBinPath = Path.Combine(spaceEngineers.GetInstallPath(), "bin64");
@@ -76,7 +95,7 @@ namespace DocGen.Services
             var pageNames = onlyPages == null ? null : new HashSet<string>(onlyPages, StringComparer.OrdinalIgnoreCase);
 
             // Check if regeneration is needed
-            if (pageNames == null && !forceRegeneration && !DependencyManifest.NeedsRegeneration(output, whitelistCacheFileName, terminalsCacheFileName, gameBinPath, "api"))
+            if (pageNames == null && assemblies == null && !forceRegeneration && !DependencyManifest.NeedsRegeneration(output, whitelistCacheFileName, terminalsCacheFileName, gameBinPath, "api"))
             {
                 Console.WriteLine("✓ Skipping API generation (dependencies unchanged)");
                 return false;
@@ -87,11 +106,11 @@ namespace DocGen.Services
                 Console.WriteLine("Force regeneration enabled");
             }
 
-            var api = await LoadAsync(whitelistCacheFileName);
+            var api = await LoadAsync(whitelistCacheFileName, assemblies);
             var typeDefinitions = await TypeDefinitions.LoadAsync(terminalsCacheFileName, spaceEngineers.GetInstallPath("Content\\Data"));
 
             await api.SaveAsync(typeDefinitions, output, fileName => pageNames == null || pageNames.Contains(Path.GetFileNameWithoutExtension(fileName)));
-            if (pageNames != null)
+            if (pageNames != null || assemblies != null)
                 return true;
 
             // Save manifest after successful generation
@@ -100,7 +119,7 @@ namespace DocGen.Services
             return true;
         }
 
-        public static async Task<ProgrammableBlockApi> LoadAsync(string whitelistCacheFileName)
+        public static async Task<ProgrammableBlockApi> LoadAsync(string whitelistCacheFileName, IReadOnlyCollection<string> extraAssemblies = null)
         {
             var api = new ProgrammableBlockApi();
             await Task.Run(() =>
@@ -113,6 +132,16 @@ namespace DocGen.Services
                     .ToList();
                 foreach (var file in dllFiles)
                     LoadAssembly(file);
+                if (extraAssemblies != null)
+                {
+                    foreach (var file in extraAssemblies)
+                    {
+                        var assembly = LoadAssembly(Path.GetFullPath(file));
+                        if (assembly == null)
+                            throw new FileLoadException("Could not load " + file);
+                        api._extraAssemblies.Add(assembly);
+                    }
+                }
                 //var assemblies = dllFiles.Select(LoadAssembly).Where(a => a != null).ToList();
                 var assemblies = AppDomain.CurrentDomain.GetAssemblies().ToList();
                 var whitelist = Whitelist.Load(whitelistCacheFileName);

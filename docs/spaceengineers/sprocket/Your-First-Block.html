@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your First Block - Sprocket Mod API - MDK2 Documentation</title>
+    <link rel="stylesheet" href="docs-styles.css?v=0547896f3fc5">
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #ff6b6b; color: white; padding: 1em; text-align: center; z-index: 10000; font-family: Arial, sans-serif;">
+            <strong>JavaScript Required:</strong> This documentation site requires JavaScript to function. Please enable JavaScript in your browser to view the navigation.
+        </div>
+    </noscript>
+    <header class="top-header">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav">
+            <a href="index.html" class="header-btn" title="Home">
+                <span>🏠</span>
+            </a>
+            <a href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="Space Engineers Wiki">
+                <img src="wiki.png" alt="Wiki" class="header-icon">
+            </a>
+            <a href="https://github.com/malforge/mdk2" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="MDK2 - Malware's Development Kit">
+                <img src="mdk2.png" alt="MDK2" class="header-icon">
+            </a>
+            <a href="../pbapi/index.html" class="header-btn header-btn-api" title="Programmable Block API">
+                <span class="api-label"><strong>PB</strong><br><small>api</small></span>
+            </a>
+            <a href="../modapi/index.html" class="header-btn header-btn-api header-btn-compact" title="Mod API">
+                <span class="api-label"><strong>MOD</strong><br><small>api</small></span>
+            </a>
+        </nav>
+    </header>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">MDK2 Documentation</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <button id="sidebar-scroll-top" class="sidebar-scroll-top" aria-label="Scroll to top">↑ Back to top</button>
+<p><a href="index.html">Home</a></p>
+<ul>
+<li><a href="Your-First-Block.html">Your first block</a></li>
+<li><a href="Recipes.html">Recipes</a></li>
+<li><a href="It-Doesnt-Show-Up.html">It doesn't show up</a></li>
+<li><a href="api/index.html">Reference</a></li>
+</ul>
+
+        </nav>
+        <div class="sidebar-resize-handle"></div>
+    </aside>
+    <main class="content">
+        <article class="docs-content">
+<h1 id="your-first-block">Your first block</h1>
+<p>Add the <a href="https://github.com/malforge/mdk2-packages/blob/main/docs/libraries/Mal.MdkModMixin.SprocketModSupport-Installation.md"><code>Mal.MdkModMixin.SprocketModSupport</code></a> package to your MDK² mod project. Or, if you'd rather not set up the package feed, just copy <a href="https://github.com/malforge/mdk2-packages/blob/main/libraries/Mal.MdkModMixin.SprocketModSupport/Mal.MdkModMixin.SprocketModSupport/SprocketModSupport.cs"><code>SprocketModSupport.cs</code></a> into your mod: it's all in that one file. Don't edit it, though, and you're on your own for updates: NuGet tells you when there's a new version and updates it for you, a copied file doesn't. Check for new versions yourself, and replace the whole file.</p>
+<p>Here's the real thing: the Sprocket support of Malware's Connector Exchange, a mod that moves items between docked connectors, cut down to one of each kind of member.</p>
+<pre><code class="language-csharp">using System;
+using Sandbox.ModAPI;
+using Sprocket.ModSupport;
+using VRage.Game.Components;
+
+[MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
+public class ConnectorSession : MySessionComponentBase
+{
+    // Define your failures once, and reuse them. The id is saved in programs, and the text is what players read:
+    // a whole sentence of its own, shown as you wrote it.
+    static readonly SprocketFailure NotDocked = new SprocketFailure(&quot;not_docked&quot;, &quot;The connector is not docked to another connector.&quot;);
+    static readonly SprocketFailure StoppedElsewhere = new SprocketFailure(&quot;stopped_elsewhere&quot;, &quot;Another program stopped the exchange.&quot;);
+
+    IDisposable _sprocket;
+    SprocketSignal _docked;
+
+    public override void LoadData()
+    {
+        // For multiplayer, you register for both server and client. A player's editor reads the registration on their own machine.
+        // In a world without Sprocket, nothing happens.
+        _sprocket = SprocketModSupport.Register(
+            // The namespace must be unique to you and your mod. Use your own name, a dot, and your mod's name,
+            // in lowercase with underscores between words: yourname.your_mod.
+            // Two mods can't share a namespace, and the second one to register is refused.
+            // The namespace and every id below are saved in players' programs, so never change them after release.
+            // The name and author are what will be shown to players, in Sprocket's list of mods. Those you can change any time.
+            new SprocketMod { Namespace = &quot;malware.connector_exchange&quot;, Name = &quot;Malware's Connector Exchange&quot;, Author = &quot;Malware&quot; },
+            api =&gt;
+            {
+                // Your blocks, by TypeId, and SubtypeIds if you want fewer. With no subtypes, like here, you get every
+                // connector there is, modded ones included.
+                var connector = api.Block(&quot;MyObjectBuilder_ShipConnector&quot;)
+                    .InGroup(&quot;Connector Exchange&quot;);   // the values and actions are listed under a &quot;Connector Exchange&quot; heading
+
+                // A terminal property your mod already adds can go in as it is. Its id is the property's own.
+                connector.Whitelist(&quot;DockedConstruct&quot;)
+                    .Named(&quot;docked construct&quot;, &quot;The name of the construct docked to this connector, empty when nothing is docked.&quot;);   // what players read; change any time
+
+                // Something programs can check. A flag needs Reading: how it reads in a sentence, both ways.
+                connector.Flag(&quot;is_exchanging&quot;, block =&gt; IsExchanging(block))
+                    .Named(&quot;exchanging&quot;, &quot;Whether items or gas are moving across this connector right now.&quot;)
+                    .Reading(&quot;is exchanging&quot;, &quot;is not exchanging&quot;);
+
+                // An operation that runs over many ticks. A program can wait for it to finish (see Push below).
+                connector.Awaitable(&quot;push&quot;, block =&gt; Push(block))
+                    .Named(&quot;push&quot;, &quot;Sends what this connector offers and the docked one requests, and finishes once everything that can go has gone.&quot;);
+
+                // Something that starts automation. Store the signal, and raise it when it happens.
+                _docked = connector.DefineSignal(&quot;docked&quot;)
+                    .Named(&quot;docks&quot;, &quot;The connector locks to another.&quot;);
+            });
+    }
+
+    protected override void UnloadData() =&gt; _sprocket.Dispose();
+
+    // Call this from wherever your mod notices the docking, on the server. Sprocket runs your values, actions and
+    // signals on the server, since the game is server-authoritative.
+    // _docked is null in a world without Sprocket, hence the ?.
+    public void Docked(IMyTerminalBlock connector) =&gt; _docked?.Raise(connector);
+
+    SprocketTask Push(IMyTerminalBlock block)
+    {
+        var press = StartPush(block);   // your own mod's code, like IsExchanging
+
+        // If it can't even start, fail it right away. A program can catch that.
+        if (press == null)
+            return SprocketTask.Failed(NotDocked);
+
+        var task = new SprocketTask();
+
+        // End it from your own events, so it finishes the moment the push does and costs nothing while it waits.
+        Action done = () =&gt; task.Complete();
+        Action stopped = () =&gt; task.Conflicted(StoppedElsewhere);
+        Action&lt;bool&gt; resting = isResting =&gt; task.Stuck(isResting ? &quot;Nothing can move right now: the other side is full, or refuses what is left. Trying again.&quot; : null);
+        press.Done += done;
+        press.StoppedElsewhere += stopped;
+        press.Resting += resting;
+
+        // This runs once, however the task ends, so that's where you unhook.
+        task.Ended(() =&gt;
+        {
+            press.Done -= done;
+            press.StoppedElsewhere -= stopped;
+            press.Resting -= resting;
+        });
+
+        // Sprocket wants it stopped: a player stopped the program, the block is gone, and so on.
+        // Stop right away, then tell Sprocket with task.Cancel().
+        task.Cancelling += stop =&gt;
+        {
+            task.Cancel();
+            press.Stop();
+        };
+
+        return task;
+    }
+}
+</code></pre>
+<p>A stuck task isn't a failed one. <code>Stuck</code> just tells the player why it's not getting anywhere right now, and <code>Stuck(null)</code> takes that back once it moves again.</p>
+<p>Load a world with your mod and Sprocket, open Sprocket's editor, pick a connector. There it is.</p>
+
+        </article>
+    </main>
+    <script src="docs.js?v=0547896f3fc5"></script>
+</body>
+</html>

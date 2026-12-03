@@ -408,7 +408,7 @@ namespace DocGen.Services
                 {
                     var genericArguments = methodInfo.GetGenericArguments();
                     buffer.Append("<");
-                    buffer.Append(string.Join(", ", genericArguments.Select(arg => arg.IsGenericParameter ? arg.Name : Api.GetEntry(arg)?.ToString(ForSubCalls(flags)) ?? arg.Name)));
+                    buffer.Append(string.Join(", ", genericArguments.Select(arg => arg.IsGenericParameter ? arg.Name : Api.GetEntry(arg, true)?.ToString(ForSubCalls(flags)) ?? arg.Name)));
                     buffer.Append(">");
                 }
             }
@@ -582,7 +582,7 @@ namespace DocGen.Services
                 if (flags.HasFlag(ApiEntryStringFlags.GenericParameters))
                 {
                     var genericArguments = type.GetGenericArguments();
-                    name += $"<{string.Join(", ", genericArguments.Select(arg => arg.IsGenericParameter ? arg.Name : Api.GetEntry(arg)?.ToString(ForSubCalls(flags)) ?? arg.Name))}>";
+                    name += $"<{string.Join(", ", genericArguments.Select(arg => arg.IsGenericParameter ? arg.Name : Api.GetEntry(arg, true)?.ToString(ForSubCalls(flags)) ?? arg.Name))}>";
                 }
 
                 segments.Add(name);
@@ -658,6 +658,9 @@ namespace DocGen.Services
                 var interfaces = type.GetInterfaces();
                 foreach (var interfaceType in interfaces)
                 {
+                    if (Api.IsUnlisted(interfaceType))
+                        continue;
+
                     var entry = Api.GetEntry(interfaceType, true);
                     if (entry != null)
                     {

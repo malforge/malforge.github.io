@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Compiles the Sprocket mod support wrapper, a single source file kept in malforge/mdk2-packages, into a DLL with its
+    XML docs, for DocGen to document. Wrapper names that file; by default it is found in an mdk2-packages clone beside
+    this repository.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>6</LangVersion>
+    <AssemblyName>Sprocket.ModSupport</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Wrapper Condition="'$(Wrapper)' == ''">$(MSBuildThisFileDirectory)..\..\..\mdk2-packages\libraries\Mal.MdkModMixin.SprocketModSupport\Mal.MdkModMixin.SprocketModSupport\SprocketModSupport.cs</Wrapper>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Wrapper)" />
+    <PackageReference Include="Mal.Mdk2.References" Version="2.2.9" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

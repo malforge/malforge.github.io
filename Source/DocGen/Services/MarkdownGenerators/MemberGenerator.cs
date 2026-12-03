@@ -56,7 +56,12 @@ namespace DocGen.Services.MarkdownGenerators
                 case IgnoreReason.NoLinkNeeded:
                     return text;
                 case IgnoreReason.Prohibited:
-                    return text + " <sub>prohibited</sub>";
+                    // A library's pages link a .NET type to Microsoft's documentation and leave any other unlisted type plain.
+                    if (!entry.Api.DocumentsLibrary)
+                        return text + " <sub>prohibited</sub>";
+                    if (!MicrosoftLink.IsMsType(entry.Member))
+                        return text;
+                    break;
             }
 
             if (MicrosoftLink.IsMsType(entry.Member))
@@ -87,7 +92,7 @@ namespace DocGen.Services.MarkdownGenerators
             if (apiEntry.Member.DeclaringType?.FullName == "VRageMath.Color")
                 return IgnoreReason.NoLinkNeeded;
             if (!apiEntry.IsWhitelisted)
-                return IgnoreReason.Prohibited;
+                return apiEntry.Api.IsUnlisted(apiEntry.Member) ? IgnoreReason.NoLinkNeeded : IgnoreReason.Prohibited;
             return IgnoreReason.No;
         }
 
@@ -189,7 +194,7 @@ namespace DocGen.Services.MarkdownGenerators
             var definition = type.GetGenericTypeDefinition();
             var definitionEntry = api.GetEntry(definition, true);
             var name = LinkToGenericName(api, definition, type.GetGenericArguments());
-            if (definitionEntry != null && ShouldBeIgnored(definitionEntry) == IgnoreReason.Prohibited)
+            if (definitionEntry != null && ShouldBeIgnored(definitionEntry) == IgnoreReason.Prohibited && !api.DocumentsLibrary)
                 return $"{name}{suffix} <sub>prohibited</sub>";
             return name + suffix;
         }
@@ -212,7 +217,7 @@ namespace DocGen.Services.MarkdownGenerators
 
             var entry = api.GetEntry(definition, true);
             var name = entry?.ToString(ApiEntryStringFlags.ShortDisplayName & ~ApiEntryStringFlags.GenericParameters) ?? definition.Name.Split('`')[0];
-            if (entry != null && ShouldBeIgnored(entry) != IgnoreReason.Prohibited)
+            if (entry != null && (ShouldBeIgnored(entry) != IgnoreReason.Prohibited || api.DocumentsLibrary))
                 name = LinkTo(name, entry);
             if (arguments.Length == 0)
                 return prefix + name;

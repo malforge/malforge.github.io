@@ -9,6 +9,15 @@ namespace DocGen.Services.Markdown
             return Regex.Replace(summary.Trim(), @"\s{2,}", " ");
         }
 
+        /// <summary>
+        ///     <paramref name="text" /> with every run of whitespace made one space, its edges included, so text beside an
+        ///     inline element keeps the space that parts them.
+        /// </summary>
+        public static string Collapse(string text)
+        {
+            return Regex.Replace(text, @"\s+", " ");
+        }
+
         public static string Code(string text)
         {
             return SmartTrimmed(text, "`", "`");

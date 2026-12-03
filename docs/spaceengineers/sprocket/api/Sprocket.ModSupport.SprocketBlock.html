@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprocket.ModSupport.SprocketBlock - API Reference</title>
+    <link rel="stylesheet" href="styles.css?v=21d60a28e8d9">
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #ff6b6b; color: white; padding: 1em; text-align: center; z-index: 10000; font-family: Arial, sans-serif;">
+            <strong>JavaScript Required:</strong> This documentation site requires JavaScript to function. Please enable JavaScript in your browser to view the navigation and search features.
+        </div>
+    </noscript>
+    <header class="top-header">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav">
+            <a href="index.html" class="header-btn" title="Home">
+                <span>🏠</span>
+            </a>
+            <a href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="Space Engineers Wiki">
+                <img src="wiki.png" alt="Wiki" class="header-icon">
+            </a>
+            <a href="https://github.com/malforge/mdk2" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="MDK2 - Malware's Development Kit">
+                <img src="mdk2.png" alt="MDK2" class="header-icon">
+            </a>
+            
+        </nav>
+    </header>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search API..." autocomplete="off">
+                <button id="clear-search" style="display: none;">&times;</button>
+                <div class="search-hint">Prefix: T: for types, M: for members</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav" data-current-page="Sprocket.ModSupport.SprocketBlock" data-cache-buster="21d60a28e8d9" data-api-type="">
+            <button id="sidebar-scroll-top" class="sidebar-scroll-top" aria-label="Scroll to top">↑ Back to top</button>
+            <div class="sidebar-loading">Loading navigation...</div>
+        </nav>
+        <div class="sidebar-footer"><span class="generation-timestamp" data-root-path="">Generated...</span></div>
+        <div class="sidebar-resize-handle"></div>
+    </aside>
+    <div id="search-results" style="display: none;"></div>
+    <main class="content">
+            <div class="page-header">
+                <div class="page-namespace">Sprocket.ModSupport</div>
+                <h1>SprocketBlock</h1>
+            </div>
+<p><strong>Assembly:</strong> Sprocket.ModSupport.dll</p>
+<pre><code class="language-csharp">public sealed class SprocketBlock
+</code></pre>
+<p>Represents a set of blocks a mod tells Sprocket about, and gives those blocks their members: values, functions, actions, awaitable actions and signals of the mod's own, and the game's own terminal members it whitelists.</p>
+<h2 id="remarks">Remarks</h2>
+<p>Made by <a href="Sprocket.ModSupport.SprocketModBuilder@Block.html">Block(string, String[])</a>. A narrower set made from it with <a href="Sprocket.ModSupport.SprocketBlock@Subtypes.html">Subtypes(String[])</a> has every member this set has, and may add its own or change the details of those it inherits with <a href="Sprocket.ModSupport.SprocketBlock@Override.html">Override(string)</a>.</p>
+<p>Every member made here needs a name and description given with <a href="Sprocket.ModSupport.SprocketMember@Named.html">Named(SprocketText, SprocketText)</a>, and every flag its readings given with <a href="Sprocket.ModSupport.SprocketMember@Reading.html">Reading(SprocketText, SprocketText)</a>, or the registration is refused. A member id that breaks the naming convention, or one the mod has already used, throws.</p>
+<h2 id="properties">Properties</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Index.html">Index</a></td>
+<td>Gets the set's place among the mod's sets of blocks.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="constructors">Constructors</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@.ctor.html">SprocketBlock(ISprocketRegistry, int, int, string, String[])</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="methods">Methods</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Action.html">Action(string, Action<IMyTerminalBlock>)</a></td>
+<td>Defines the action id, which run does on the block at once when a program reaches it.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Action%7BT1%7D.html">Action<T1>(string, SprocketOption<T1>, Action&lt;IMyTerminalBlock, T1&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Action%7BT1,T2%7D.html">Action&lt;T1, T2&gt;(string, SprocketOption<T1>, SprocketOption<T2>, Action&lt;IMyTerminalBlock, T1, T2&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Action%7BT1,T2,T3%7D.html">Action&lt;T1, T2, T3&gt;(string, SprocketOption<T1>, SprocketOption<T2>, SprocketOption<T3>, Action&lt;IMyTerminalBlock, T1, T2, T3&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Awaitable.html">Awaitable(string, Func&lt;IMyTerminalBlock, SprocketTask&gt;)</a></td>
+<td>Defines the awaitable action id, which start begins on the block, returning the task that the program waits on until the mod ends it.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Awaitable%7BT1%7D.html">Awaitable<T1>(string, SprocketOption<T1>, Func&lt;IMyTerminalBlock, T1, SprocketTask&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Awaitable%7BT1,T2%7D.html">Awaitable&lt;T1, T2&gt;(string, SprocketOption<T1>, SprocketOption<T2>, Func&lt;IMyTerminalBlock, T1, T2, SprocketTask&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Awaitable%7BT1,T2,T3%7D.html">Awaitable&lt;T1, T2, T3&gt;(string, SprocketOption<T1>, SprocketOption<T2>, SprocketOption<T3>, Func&lt;IMyTerminalBlock, T1, T2, T3, SprocketTask&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Awaitable.html">Awaitable(string, Action<IMyTerminalBlock>)</a></td>
+<td>Defines the awaitable action id, which kick begins on the block, for a block with no event to end a task from.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Awaitable%7BT1%7D.html">Awaitable<T1>(string, SprocketOption<T1>, Action&lt;IMyTerminalBlock, T1&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Awaitable%7BT1,T2%7D.html">Awaitable&lt;T1, T2&gt;(string, SprocketOption<T1>, SprocketOption<T2>, Action&lt;IMyTerminalBlock, T1, T2&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Awaitable%7BT1,T2,T3%7D.html">Awaitable&lt;T1, T2, T3&gt;(string, SprocketOption<T1>, SprocketOption<T2>, SprocketOption<T3>, Action&lt;IMyTerminalBlock, T1, T2, T3&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Choice.html">Choice(string, SprocketType, Func&lt;IMyTerminalBlock, string&gt;, Action&lt;IMyTerminalBlock, string&gt;)</a></td>
+<td>Defines the choice id, whose value is one of the words of type, which programs read through read, and set through write where it is given.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Choice%7BT%7D.html">Choice<T>(string, SprocketEnumType<T>, Func&lt;IMyTerminalBlock, T&gt;, Action&lt;IMyTerminalBlock, T&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Choice%7BT1%7D.html">Choice<T1>(string, SprocketType, SprocketOption<T1>, Func&lt;IMyTerminalBlock, T1, string&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Choice%7BT1,T2%7D.html">Choice&lt;T1, T2&gt;(string, SprocketType, SprocketOption<T1>, SprocketOption<T2>, Func&lt;IMyTerminalBlock, T1, T2, string&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Color.html">Color(string, Func&lt;IMyTerminalBlock, Color&gt;, Action&lt;IMyTerminalBlock, Color&gt;)</a></td>
+<td>Defines the color id, which programs read through read, and set through write where it is given.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Color%7BT1%7D.html">Color<T1>(string, SprocketOption<T1>, Func&lt;IMyTerminalBlock, T1, Color&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Color%7BT1,T2%7D.html">Color&lt;T1, T2&gt;(string, SprocketOption<T1>, SprocketOption<T2>, Func&lt;IMyTerminalBlock, T1, T2, Color&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@DefineSignal.html">DefineSignal(string)</a></td>
+<td>Defines the signal id, a moment the mod raises on a block, which starts the automation waiting on it there.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Duration.html">Duration(string, Func&lt;IMyTerminalBlock, TimeSpan&gt;, Action&lt;IMyTerminalBlock, TimeSpan&gt;)</a></td>
+<td>Defines the length of time id, which programs read through read, and set through write where it is given.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Duration%7BT1%7D.html">Duration<T1>(string, SprocketOption<T1>, Func&lt;IMyTerminalBlock, T1, TimeSpan&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Duration%7BT1,T2%7D.html">Duration&lt;T1, T2&gt;(string, SprocketOption<T1>, SprocketOption<T2>, Func&lt;IMyTerminalBlock, T1, T2, TimeSpan&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Flag.html">Flag(string, Func&lt;IMyTerminalBlock, bool&gt;, Action&lt;IMyTerminalBlock, bool&gt;)</a></td>
+<td>Defines the flag id, on or off, which programs read through read, and set through write where it is given.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Flag%7BT1%7D.html">Flag<T1>(string, SprocketOption<T1>, Func&lt;IMyTerminalBlock, T1, bool&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Flag%7BT1,T2%7D.html">Flag&lt;T1, T2&gt;(string, SprocketOption<T1>, SprocketOption<T2>, Func&lt;IMyTerminalBlock, T1, T2, bool&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@InGroup.html">InGroup(SprocketText)</a></td>
+<td>Lists the values, actions and signals of these blocks under a heading of the mod's own, heading.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@InGroup.html">InGroup(SprocketGroup)</a></td>
+<td>Lists the values, actions and signals of these blocks under group, one of Sprocket's own headings.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Integer.html">Integer(string, Func&lt;IMyTerminalBlock, long&gt;, Action&lt;IMyTerminalBlock, long&gt;)</a></td>
+<td>Defines the integer id, which programs read through read, and set through write where it is given.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Integer%7BT1%7D.html">Integer<T1>(string, SprocketOption<T1>, Func&lt;IMyTerminalBlock, T1, long&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Integer%7BT1,T2%7D.html">Integer&lt;T1, T2&gt;(string, SprocketOption<T1>, SprocketOption<T2>, Func&lt;IMyTerminalBlock, T1, T2, long&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Override.html">Override(string)</a></td>
+<td>Changes the details of the member id that these blocks inherit from a wider set, for these blocks only.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Real.html">Real(string, Func&lt;IMyTerminalBlock, double&gt;, Action&lt;IMyTerminalBlock, double&gt;)</a></td>
+<td>Defines the real number id, which programs read through read, and set through write where it is given.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Real%7BT1%7D.html">Real<T1>(string, SprocketOption<T1>, Func&lt;IMyTerminalBlock, T1, double&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Real%7BT1,T2%7D.html">Real&lt;T1, T2&gt;(string, SprocketOption<T1>, SprocketOption<T2>, Func&lt;IMyTerminalBlock, T1, T2, double&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Subtypes.html">Subtypes(String[])</a></td>
+<td>Returns the narrower set of the blocks in this set that have one of subtypes.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Text.html">Text(string, Func&lt;IMyTerminalBlock, string&gt;, Action&lt;IMyTerminalBlock, string&gt;)</a></td>
+<td>Defines the text id, which programs read through read, and set through write where it is given.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Text%7BT1%7D.html">Text<T1>(string, SprocketOption<T1>, Func&lt;IMyTerminalBlock, T1, string&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Text%7BT1,T2%7D.html">Text&lt;T1, T2&gt;(string, SprocketOption<T1>, SprocketOption<T2>, Func&lt;IMyTerminalBlock, T1, T2, string&gt;)</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketBlock@Whitelist.html">Whitelist(string)</a></td>
+<td>Puts the game's own terminal action or property gameId of these blocks in Sprocket's organized list.</td>
+</tr>
+</tbody>
+</table>
+
+    </main>
+    <script src="api-index.js?v=21d60a28e8d9"></script>
+</body>
+</html>

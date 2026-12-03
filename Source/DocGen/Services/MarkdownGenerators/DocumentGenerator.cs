@@ -77,6 +77,8 @@ namespace DocGen.Services.MarkdownGenerators
                         {
                             var tempEntry = api.GetEntry(member, includeBlacklisted: true);
                             var displayName = tempEntry?.ToString(ApiEntryStringFlags.ShortDisplayName | ApiEntryStringFlags.DeclaringTypes) ?? member.Name;
+                            if (api.DocumentsLibrary)
+                                return new KeyValuePair<string, string>(null, $"`{displayName}`");
                             return new KeyValuePair<string, string>(null, $"`{displayName}`<sub>prohibited</sub>");
                         }
                         catch
@@ -92,6 +94,14 @@ namespace DocGen.Services.MarkdownGenerators
                 var fallbackName = key.Substring(2);
                 var fallbackLink = $"https://docs.microsoft.com/en-us/dotnet/api/{fallbackName.ToLower()}?view=netframework-4.6";
                 return new KeyValuePair<string, string>(fallbackLink, fallbackName);
+            }
+
+            // An enum's values have no pages of their own: they are listed on the enum's page.
+            if (entry.Member.DeclaringType?.IsEnum ?? false)
+            {
+                var owner = api.GetEntry(entry.Member.DeclaringType);
+                if (owner != null)
+                    return new KeyValuePair<string, string>(Path.GetFileNameWithoutExtension(owner.SuggestedFileName), $"{owner.ToString(ApiEntryStringFlags.ShortDisplayName)}.{entry.Member.Name}");
             }
 
             return new KeyValuePair<string, string>(Path.GetFileNameWithoutExtension(entry.SuggestedFileName), entry.ToString(ApiEntryStringFlags.ShortDisplayName));

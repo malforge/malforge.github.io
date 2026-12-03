@@ -18,13 +18,11 @@ namespace DocGen.Services.XmlDocs
             }
             try
             {
-                await writer.WriteAsync(" ");
                 var entry = context.ResolveReference(TextValue);
                 if (entry.Key == null)
                     await writer.WriteAsync(entry.Value ?? TextValue);
                 else
                     await writer.WriteAsync(MarkdownInline.HRef(entry.Value, entry.Key));
-                await writer.WriteAsync(" ");
             }
             catch (Exception e)
             {

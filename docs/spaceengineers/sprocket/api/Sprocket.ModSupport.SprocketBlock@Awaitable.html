@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprocket.ModSupport.SprocketBlock.Awaitable - API Reference</title>
+    <link rel="stylesheet" href="styles.css?v=21d60a28e8d9">
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #ff6b6b; color: white; padding: 1em; text-align: center; z-index: 10000; font-family: Arial, sans-serif;">
+            <strong>JavaScript Required:</strong> This documentation site requires JavaScript to function. Please enable JavaScript in your browser to view the navigation and search features.
+        </div>
+    </noscript>
+    <header class="top-header">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav">
+            <a href="index.html" class="header-btn" title="Home">
+                <span>🏠</span>
+            </a>
+            <a href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="Space Engineers Wiki">
+                <img src="wiki.png" alt="Wiki" class="header-icon">
+            </a>
+            <a href="https://github.com/malforge/mdk2" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="MDK2 - Malware's Development Kit">
+                <img src="mdk2.png" alt="MDK2" class="header-icon">
+            </a>
+            
+        </nav>
+    </header>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search API..." autocomplete="off">
+                <button id="clear-search" style="display: none;">&times;</button>
+                <div class="search-hint">Prefix: T: for types, M: for members</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav" data-current-page="Sprocket.ModSupport.SprocketBlock@Awaitable" data-cache-buster="21d60a28e8d9" data-api-type="">
+            <button id="sidebar-scroll-top" class="sidebar-scroll-top" aria-label="Scroll to top">↑ Back to top</button>
+            <div class="sidebar-loading">Loading navigation...</div>
+        </nav>
+        <div class="sidebar-footer"><span class="generation-timestamp" data-root-path="">Generated...</span></div>
+        <div class="sidebar-resize-handle"></div>
+    </aside>
+    <div id="search-results" style="display: none;"></div>
+    <main class="content">
+            <div class="page-header">
+                <div class="page-namespace"><a href="Sprocket.ModSupport.SprocketBlock.html">Sprocket.ModSupport.SprocketBlock</a></div>
+                <h1>Awaitable</h1>
+            </div>
+<h2 id="summary">Summary</h2>
+<pre><code class="language-csharp">public SprocketMember Awaitable(string id, Func&lt;IMyTerminalBlock, SprocketTask&gt; start)
+</code></pre>
+<p>Defines the awaitable action id, which start begins on the block, returning the task that the program waits on until the mod ends it.</p>
+<h2 id="returns">Returns</h2>
+<p><a href="Sprocket.ModSupport.SprocketMember.html">SprocketMember</a></p>
+<p>The member, to give its name and other details to.</p>
+<h2 id="parameters">Parameters</h2>
+<ul>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.String?view=netframework-4.6">string</a> id</li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Func-2?view=netframework-4.6">Func</a>&lt;IMyTerminalBlock, <a href="Sprocket.ModSupport.SprocketTask.html">SprocketTask</a>&gt; start</li>
+</ul>
+<h2 id="remarks">Remarks</h2>
+<p>Runs on the server, where automation runs. The mod ends the task with <a href="Sprocket.ModSupport.SprocketTask@Complete.html">Complete()</a>, <a href="Sprocket.ModSupport.SprocketTask@Fail.html">Fail(SprocketFailure)</a> or <a href="Sprocket.ModSupport.SprocketTask@Conflicted.html">Conflicted(SprocketFailure)</a>, and with <a href="Sprocket.ModSupport.SprocketTask@Cancel.html">Cancel()</a> when Sprocket stops it. A null task counts as one already completed.</p>
+<p>Name the member with <a href="Sprocket.ModSupport.SprocketMember@Named.html">Named(SprocketText, SprocketText)</a>, or the registration is refused. For a block with no event to end a task from, use <a href="Sprocket.ModSupport.SprocketBlock@Awaitable.html">Awaitable(string, Action<IMyTerminalBlock>)</a> instead.</p>
+<h2 id="summary-1">Summary</h2>
+<pre><code class="language-csharp">public SprocketMember Awaitable(string id, Action&lt;IMyTerminalBlock&gt; kick)
+</code></pre>
+<p>Defines the awaitable action id, which kick begins on the block, for a block with no event to end a task from.</p>
+<h2 id="returns-1">Returns</h2>
+<p><a href="Sprocket.ModSupport.SprocketMember.html">SprocketMember</a></p>
+<p>The member, to give <a href="Sprocket.ModSupport.SprocketMember@PolledDone.html">PolledDone(Func&lt;IMyTerminalBlock, bool&gt;)</a>, its name and other details to.</p>
+<h2 id="parameters-1">Parameters</h2>
+<ul>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.String?view=netframework-4.6">string</a> id</li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Action-1?view=netframework-4.6">Action</a>&lt;IMyTerminalBlock&gt; kick</li>
+</ul>
+<h2 id="remarks-1">Remarks</h2>
+<p>Say when it is done with <a href="Sprocket.ModSupport.SprocketMember@PolledDone.html">PolledDone(Func&lt;IMyTerminalBlock, bool&gt;)</a>, or the registration is refused: Sprocket asks it on its own cadence while a program waits, and the program moves on once it holds. Fail the action with <a href="Sprocket.ModSupport.SprocketMember@PolledFailure.html">PolledFailure(Func&lt;IMyTerminalBlock, bool&gt;, SprocketFailure)</a>, and stop it with <a href="Sprocket.ModSupport.SprocketMember@Cancelling.html">Cancelling(Action&lt;IMyTerminalBlock, SprocketCancel&gt;)</a>, where the block needs it.</p>
+<p>Runs on the server, where automation runs. Name the member with <a href="Sprocket.ModSupport.SprocketMember@Named.html">Named(SprocketText, SprocketText)</a>, or the registration is refused. Where the block has an event for the end, use <a href="Sprocket.ModSupport.SprocketBlock@Awaitable.html">Awaitable(string, Func&lt;IMyTerminalBlock, SprocketTask&gt;)</a> instead: its task costs nothing while it waits, and the program moves on at once.</p>
+
+    </main>
+    <script src="api-index.js?v=21d60a28e8d9"></script>
+</body>
+</html>

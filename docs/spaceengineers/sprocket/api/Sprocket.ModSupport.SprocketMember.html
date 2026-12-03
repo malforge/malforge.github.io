@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprocket.ModSupport.SprocketMember - API Reference</title>
+    <link rel="stylesheet" href="styles.css?v=21d60a28e8d9">
+</head>
+<body>
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #ff6b6b; color: white; padding: 1em; text-align: center; z-index: 10000; font-family: Arial, sans-serif;">
+            <strong>JavaScript Required:</strong> This documentation site requires JavaScript to function. Please enable JavaScript in your browser to view the navigation and search features.
+        </div>
+    </noscript>
+    <header class="top-header">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="header-nav">
+            <a href="index.html" class="header-btn" title="Home">
+                <span>🏠</span>
+            </a>
+            <a href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="Space Engineers Wiki">
+                <img src="wiki.png" alt="Wiki" class="header-icon">
+            </a>
+            <a href="https://github.com/malforge/mdk2" target="_blank" rel="noopener" class="header-btn header-btn-icon" title="MDK2 - Malware's Development Kit">
+                <img src="mdk2.png" alt="MDK2" class="header-icon">
+            </a>
+            
+        </nav>
+    </header>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search API..." autocomplete="off">
+                <button id="clear-search" style="display: none;">&times;</button>
+                <div class="search-hint">Prefix: T: for types, M: for members</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav" data-current-page="Sprocket.ModSupport.SprocketMember" data-cache-buster="21d60a28e8d9" data-api-type="">
+            <button id="sidebar-scroll-top" class="sidebar-scroll-top" aria-label="Scroll to top">↑ Back to top</button>
+            <div class="sidebar-loading">Loading navigation...</div>
+        </nav>
+        <div class="sidebar-footer"><span class="generation-timestamp" data-root-path="">Generated...</span></div>
+        <div class="sidebar-resize-handle"></div>
+    </aside>
+    <div id="search-results" style="display: none;"></div>
+    <main class="content">
+            <div class="page-header">
+                <div class="page-namespace">Sprocket.ModSupport</div>
+                <h1>SprocketMember</h1>
+            </div>
+<p><strong>Assembly:</strong> Sprocket.ModSupport.dll</p>
+<pre><code class="language-csharp">public sealed class SprocketMember
+</code></pre>
+<p>Represents one member a mod gives its blocks in Sprocket, and sets its details one at a time.</p>
+<h2 id="remarks">Remarks</h2>
+<p>Made on a <a href="Sprocket.ModSupport.SprocketBlock.html">SprocketBlock</a>: a value, a function, an action, an awaitable action, a whitelisted terminal member, or an override. Every method returns the member, so calls chain.</p>
+<p>A detail that does not fit the member's kind throws as it is given, so a mistake shows on the first load. A missing detail that the member needs, such as its name, refuses the registration.</p>
+<p>Every method taking a <a href="Sprocket.ModSupport.SprocketText.html">SprocketText</a> takes a plain string or a <code>MyStringId</code> naming one of the mod's own texts, read in the player's language. <a href="Sprocket.ModSupport.SprocketMember@Joined.html">Joined(string)</a> and <a href="Sprocket.ModSupport.SprocketMember@Unit.html">Unit(string)</a> take a plain string only.</p>
+<h2 id="properties">Properties</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Id.html">Id</a></td>
+<td>Gets the member's id: in the mod's namespace, or the game's own id for a whitelisted member.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="constructors">Constructors</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@.ctor.html">SprocketMember(ISprocketRegistry, int, string, string)</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="methods">Methods</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Announced.html">Announced()</a></td>
+<td>Tells Sprocket that the mod calls <a href="Sprocket.ModSupport.SprocketMember@Changed.html">Changed(IMyTerminalBlock)</a> every time the value changes, so Sprocket stops checking the value on its own cadence.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Cancelling.html">Cancelling(Action&lt;IMyTerminalBlock, SprocketCancel&gt;)</a></td>
+<td>Calls stopping when Sprocket stops the awaitable action's task on a block, with the reason.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Changed.html">Changed(IMyTerminalBlock)</a></td>
+<td>Notifies Sprocket that the value may have changed on block, so everything reading it is checked again now.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Described.html">Described(SprocketText)</a></td>
+<td>Sets the description shown in the member's tooltip, description, and keeps its name.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@InGroup.html">InGroup(SprocketText)</a></td>
+<td>Lists the member under a heading of the mod's own, heading, in place of its set of blocks' heading.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@InGroup.html">InGroup(SprocketGroup)</a></td>
+<td>Lists the member under group, one of Sprocket's own headings, in place of its set of blocks' heading.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Joined.html">Joined(string)</a></td>
+<td>Sets the word a sentence places between the value and its block, join, in place of &quot;of&quot;.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Named.html">Named(SprocketText, SprocketText)</a></td>
+<td>Sets the name players read for the member in sentences, name, and the description shown in its tooltip, description.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Percent.html">Percent()</a></td>
+<td>Shows the number to players as 0 to 100 %, while the mod's callbacks read and write it as a share from 0 to 1.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@PolledDone.html">PolledDone(Func&lt;IMyTerminalBlock, bool&gt;)</a></td>
+<td>Completes the awaitable action's task once done returns true for the block.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@PolledFailure.html">PolledFailure(Func&lt;IMyTerminalBlock, bool&gt;, SprocketFailure)</a></td>
+<td>Fails the awaitable action's task with failure once fails returns true for the block.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Range.html">Range(double, double)</a></td>
+<td>Sets the lowest and highest value players can give, least and most, the same on every block.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Range.html">Range(Func&lt;IMyTerminalBlock, double&gt;, Func&lt;IMyTerminalBlock, double&gt;)</a></td>
+<td>Sets the lowest and highest value players can give per block, asked from the block each time through least and most.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Reading.html">Reading(SprocketText, SprocketText)</a></td>
+<td>Sets how a flag reads in a sentence when it is on, on, and when it is off, off, such as &quot;has grip&quot; and &quot;has no grip&quot;.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Taking.html">Taking(ISprocketOption[])</a></td>
+<td>Describes the values a whitelisted terminal action takes, options, so players can fill them in.</td>
+</tr>
+<tr>
+<td><a href="Sprocket.ModSupport.SprocketMember@Unit.html">Unit(string)</a></td>
+<td>Sets the unit players see after the number, unit, such as &quot;m/s&quot;.</td>
+</tr>
+</tbody>
+</table>
+
+    </main>
+    <script src="api-index.js?v=21d60a28e8d9"></script>
+</body>
+</html>

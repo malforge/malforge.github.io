@@ -21,8 +21,24 @@ namespace DocGen.Services.XmlDocs
         public override async Task WriteMarkdown(XmlDocWriteContext context, MarkdownWriter writer)
         {
             await writer.BeginParagraphAsync();
-            foreach (var node in Content)
-                await node.WriteMarkdown(context, writer);
+            for (var i = 0; i < Content.Count; i++)
+            {
+                // A paragraph starts and ends on its words: the space at its edges is the source's line breaks.
+                var span = Content[i].GetType() == typeof(Span) ? (Span)Content[i] : null;
+                if (span != null && !context.ShouldPreserveWhitespace)
+                {
+                    var text = MarkdownInline.Collapse(span.TextValue);
+                    if (i == 0)
+                        text = text.TrimStart();
+                    if (i == Content.Count - 1)
+                        text = text.TrimEnd();
+                    await writer.WriteAsync(text);
+                    continue;
+                }
+
+                await Content[i].WriteMarkdown(context, writer);
+            }
+
             await writer.EndParagraphAsync();
         }
     }
