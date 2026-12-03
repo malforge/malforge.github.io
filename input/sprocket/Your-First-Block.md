@@ -2,7 +2,7 @@
 
 Add the [`Mal.MdkModMixin.SprocketModSupport`](https://github.com/malforge/mdk2-packages/blob/main/docs/libraries/Mal.MdkModMixin.SprocketModSupport-Installation.md) package to your MDK² mod project. Or, if you'd rather not set up the package feed, just copy [`SprocketModSupport.cs`](https://github.com/malforge/mdk2-packages/blob/main/libraries/Mal.MdkModMixin.SprocketModSupport/Mal.MdkModMixin.SprocketModSupport/SprocketModSupport.cs) into your mod: it's all in that one file. Don't edit it, though, and you're on your own for updates: NuGet tells you when there's a new version and updates it for you, a copied file doesn't. Check for new versions yourself, and replace the whole file.
 
-Here's the real thing: the Sprocket support of Malware's Connector Exchange, a mod that moves items between docked connectors, cut down to one of each kind of member.
+Here's the real thing: the Sprocket support of [Malware's Connector Exchange](https://steamcommunity.com/sharedfiles/filedetails/?id=3845156514), a mod that moves items between docked connectors, cut down to one of each kind of member. The whole of it is in [its source](https://github.com/malware-dev/SprocketConnector/blob/main/SprocketConnector/Automation/SprocketSupport.cs).
 
 ```csharp
 using System;

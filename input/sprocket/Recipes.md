@@ -1,6 +1,6 @@
 # Recipes
 
-All of these go inside your registration's `api => { ... }`, with `myBlock` being your block. Where Malware's Connector Exchange has the thing, the example is its real code; where it doesn't, the names are made up.
+All of these go inside your registration's `api => { ... }`, with `myBlock` being your block. Where [Malware's Connector Exchange](https://steamcommunity.com/sharedfiles/filedetails/?id=3845156514) has the thing, the example is its real code; where it doesn't, the names are made up.
 
 ```csharp
 var myBlock = api.Block("MyObjectBuilder_ShipConnector");   // every connector; add SubtypeIds for fewer
